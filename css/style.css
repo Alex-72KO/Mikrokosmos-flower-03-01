@@ -1,0 +1,447 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;1,900&display=swap');
+*{
+    font-family: 'Poppins',cursive;
+}
+body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+    background: linear-gradient(to bottom, #0a0015 0%, #1a0025 100%);
+    overflow-x: hidden;
+    color: azure;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+}
+
+
+@keyframes diagonal-rain {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-20vw, 100vh); }
+}
+/* 2. Configuración común */
+#stars-layer1, #stars-layer2, #stars-layer3 {
+    position: fixed;
+    top: -100vh;
+    left: 0;
+    right: 0;
+    height: 300vh;
+    width: 150%;
+    background: transparent;
+    z-index: -10;
+    pointer-events: none;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+/* CAPA 1: Estrellas lejanas (Pequeñas pero MUCHAS) */
+@keyframes diagonal-rain {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-20vw, 100vh); }
+}
+/* 2. Configuración Base */
+#stars-layer1, #stars-layer2, #stars-layer3 {
+    position: fixed;
+    top: -100vh; left: 0; right: 0; 
+    height: 300vh; width: 150%;
+    background: transparent;
+    z-index: -10;
+    pointer-events: none;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+/* CAPA 1: Polvo estelar (Cientos de puntos finos) */
+#stars-layer1 {
+    width: 2px; height: 2px; 
+    opacity: 0.8;
+    animation: diagonal-rain 60s linear infinite;
+    animation-delay: -25s;
+    /* ¡AQUÍ ESTÁ LA DIFERENCIA! Muchísimas más coordenadas */
+    box-shadow: 
+        /* Zona Visible */
+        2vw 5vh #fff, 12vw 15vh #fff, 22vw 25vh #fff, 32vw 35vh #fff, 42vw 45vh #fff, 52vw 55vh #fff, 62vw 65vh #fff, 72vw 75vh #fff, 82vw 85vh #fff, 92vw 95vh #fff,
+        5vw 105vh #fff, 15vw 115vh #fff, 25vw 125vh #fff, 35vw 135vh #fff, 45vw 145vh #fff, 55vw 155vh #fff, 65vw 165vh #fff, 75vw 175vh #fff, 85vw 185vh #fff, 95vw 195vh #fff,
+        8vw 10vh #fff, 18vw 20vh #fff, 28vw 30vh #fff, 38vw 40vh #fff, 48vw 50vh #fff, 58vw 60vh #fff, 68vw 70vh #fff, 78vw 80vh #fff, 88vw 90vh #fff, 98vw 100vh #fff,
+        10vw 200vh #fff, 20vw 210vh #fff, 30vw 220vh #fff, 40vw 230vh #fff, 50vw 240vh #fff, 60vw 250vh #fff, 70vw 260vh #fff, 80vw 270vh #fff, 90vw 280vh #fff,
+        
+        /* Zona Reserva Derecha (Para que no queden huecos) */
+        102vw 10vh #fff, 112vw 20vh #fff, 122vw 30vh #fff, 132vw 40vh #fff, 142vw 50vh #fff, 
+        105vw 60vh #fff, 115vw 70vh #fff, 125vw 80vh #fff, 135vw 90vh #fff, 145vw 100vh #fff,
+        108vw 110vh #fff, 118vw 120vh #fff, 128vw 130vh #fff, 138vw 140vh #fff, 148vw 150vh #fff,
+        103vw 160vh #fff, 113vw 170vh #fff, 123vw 180vh #fff, 133vw 190vh #fff, 143vw 200vh #fff;
+}
+
+/* CAPA 2: Estrellas medianas (Más brillo) */
+#stars-layer2 {
+    width: 3px; height: 3px;
+    opacity: 0.9;
+    animation: diagonal-rain 45s linear infinite;
+    animation-delay: -18s;
+    box-shadow: 
+        5vw 5vh 1px #fff, 25vw 25vh 1px #fff, 45vw 45vh 1px #fff, 65vw 65vh 1px #fff, 85vw 85vh 1px #fff,
+        15vw 15vh 1px #fff, 35vw 35vh 1px #fff, 55vw 55vh 1px #fff, 75vw 75vh 1px #fff, 95vw 95vh 1px #fff,
+        10vw 110vh 1px #fff, 30vw 130vh 1px #fff, 50vw 150vh 1px #fff, 70vw 170vh 1px #fff, 90vw 190vh 1px #fff,
+        20vw 210vh 1px #fff, 40vw 230vh 1px #fff, 60vw 250vh 1px #fff, 80vw 270vh 1px #fff,
+        
+        /* Reserva Derecha */
+        105vw 15vh 1px #fff, 125vw 35vh 1px #fff, 145vw 55vh 1px #fff, 115vw 75vh 1px #fff, 135vw 95vh 1px #fff,
+        110vw 115vh 1px #fff, 130vw 135vh 1px #fff, 150vw 155vh 1px #fff, 120vw 175vh 1px #fff;
+}
+
+/* CAPA 3: Estrellas Grandes */
+#stars-layer3 {
+    width: 4px; height: 4px;
+    opacity: 1;
+    animation: diagonal-rain 30s linear infinite;
+    animation-delay: -12s;
+    box-shadow: 
+        10vw 10vh 2px #fff, 50vw 50vh 2px #fff, 90vw 90vh 2px #fff, 30vw 130vh 2px #fff, 70vw 170vh 2px #fff,
+        20vw 40vh 2px #fff, 60vw 80vh 2px #fff, 100vw 120vh 2px #fff, 40vw 160vh 2px #fff, 80vw 200vh 2px #fff,
+        
+        /* Reserva Derecha */
+        110vw 20vh 2px #fff, 130vw 60vh 2px #fff, 150vw 100vh 2px #fff, 120vw 140vh 2px #fff, 140vw 180vh 2px #fff;
+}
+.botones a{
+    background-color:transparent;
+    padding: 9px;
+    border-radius: 80px;
+    -webkit-border-radius: 80px;
+    -moz-border-radius: 80px;
+    -ms-border-radius: 80px;
+    -o-border-radius: 80px;
+    display: inline-block;
+    color:white;
+    text-decoration: none;
+    border: 2px solid #d400ff;
+    box-shadow: 0 0 10px #d400ff, inset 0 0 10px #d400ff;
+    transition: all 0.3s ease;
+}
+
+.botones a:hover{
+    background-color: #d400ff;
+    box-shadow: 0 0 20px #d400ff, 0 0 40px #d400ff;
+    color:white
+}
+
+.greetings{
+    font-size: 7rem;
+    font-weight: 900;
+    user-select: none;
+    color: #fff;
+}
+.greetings > span{
+    animation: glow 4s ease-in-out infinite;
+}
+@keyframes glow{
+    0%, 100%{
+        color: #fff;
+        text-shadow: 0 0 10px #d400ff, 0 0 40px #d400ff , 0 0 80px #d400ff;
+    }
+    50%{
+        color: #fff;
+        text-shadow: none;
+    }
+}
+.greetings > span:nth-child(1){
+    animation-delay: .1s ;
+}
+.greetings > span:nth-child(2){
+    animation-delay: .3s ;
+}
+.greetings > span:nth-child(3){
+    animation-delay: .5s;
+}
+.greetings > span:nth-child(4){
+    animation-delay: .7s;
+}
+.greetings > span:nth-child(5){
+    animation-delay: .9s;
+}
+.greetings > span:nth-child(6){
+    animation-delay: 1.1s; 
+}    
+.greetings > span:nth-child(7) { 
+    animation-delay: 1.3s; 
+}
+.greetings > span:nth-child(8) { 
+    animation-delay: 1.5s; 
+}
+.description{
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.button a{
+    text-decoration: none;
+    font-size: 1rem;
+    color: #111;
+}
+
+@media screen and (max-width:574px){
+    .greetings{
+        display: block;
+        font-size: 4rem;
+        font-weight: 800;
+        text-align: center;
+    }
+    .description{
+        font-size: 2rem;
+    }
+    
+    .button a{
+        font-size: 1rem;
+    }
+}
+.lightstick-container {
+    display: flex;
+    justify-content: center; /* Centrado horizontal */
+    align-items: center;
+    margin-top: 40px; /* Separación del botón de arriba */
+    position: relative;
+}
+
+/* 2. Tamaño de la imagen y activación de la animación */
+.lightstick-img {
+    width: 140px;  /* Ajusta este número si la ves muy grande o chica */
+    height: auto;
+    /* Aquí activamos la animación "float" de 4 segundos */
+    position:relative;
+   z-index: 2;
+   cursor: pointer;
+   -webkit-tap-highlight-color: transparent;
+   transition: transform 0.3s ease-out;
+    animation: jump-pulse 2s ease-in-out infinite;
+}
+.lightstick-img:hover, 
+.lightstick-img:active {
+animation: shake 0.5s ease-in-out infinite;
+transform: scale(1.15); 
+}
+
+@keyframes jump-pulse {
+    0%, 100% {
+        /* Posición original y tamaño normal */
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        /* Salta hacia arriba (-25px) y la esfera crece (scale 1.15) */
+        transform: translateY(-12px) scale(1.08);
+    }
+}
+.lightstick-img:hover ~ .star,
+.lightstick-img:active ~ .star {
+    /* ¡Brillo súper intenso! (Más capas de luz morada y blanca) */
+    box-shadow: 0 0 15px #fff, 0 0 30px #d400ff, 0 0 60px #d400ff, 0 0 80px #d400ff;
+
+    /* El centro se pone blanco brillante como una chispa */
+    background-color: #ffffff;
+    border: 1px solid white;
+    animation-duration: 0.6s;
+    width: 6px; 
+    height: 6px;
+}
+/* B) Animación fuerte de SACUDIDA (solo al tocar) */
+@keyframes shake {
+    0% { transform: rotate(0deg) scale(1.15); }
+    25% { transform: rotate(-12deg) scale(1.15); } /* Izquierda fuerte */
+    50% { transform: rotate(12deg) scale(1.15); }  /* Derecha fuerte */
+    75% { transform: rotate(-6deg) scale(1.15); } /* Pequeño rebote */
+    100% { transform: rotate(0deg) scale(1.15); }
+}
+/* 3. El estilo base de las "estrellitas" */
+.star {
+    position: absolute; /* Se mueven libremente dentro del contenedor */
+    background-color: white;
+    border-radius: 50%; /* Las hace redondas */
+    /* Un brillo morado intenso */
+    box-shadow: 0 0 5px #fff, 0 0 10px #d400ff, 0 0 20px #d400ff;
+    opacity: 0; /* Invisibles al inicio */
+    z-index: 1; /* Detrás del lightstick */
+}
+
+/* 4. Configuraciones individuales para que no caigan todas igual */
+/* Star 1: Pequeña, cae recto */
+.star1, .star2, .star3, .star4, .star5, 
+.star6, .star7, .star8, .star9, .star10,
+.star11, .star12, .star13, .star14, .star15 {
+    left: 50%; 
+}
+.star1, .star4, .star7, .star10, .star13 { 
+    margin-left: -25px;
+}
+.star3, .star6, .star9, .star12, .star15 { 
+    margin-left: 20px; 
+}
+.star2, .star5, .star8, .star11, .star14 { 
+    margin-left: -10px; 
+}
+.star1  { width: 4px; height: 4px; top: 40px; animation: fall 3.5s ease-in-out infinite; animation-delay: 0.5s; }
+.star2  { width: 6px; height: 6px; top: 50px; animation: fall 4.0s ease-in-out infinite; animation-delay: 1.2s; }
+.star3  { width: 3px; height: 3px; top: 30px; animation: fall 3.2s ease-in-out infinite; animation-delay: 2.0s; }
+.star4  { width: 5px; height: 5px; top: 60px; animation: fall 4.5s ease-in-out infinite; animation-delay: 0.8s; }
+.star5  { width: 4px; height: 4px; top: 20px; animation: fall 3.8s ease-in-out infinite; animation-delay: 1.5s; }
+.star6  { width: 7px; height: 7px; top: 45px; animation: fall 4.2s ease-in-out infinite; animation-delay: 0.3s; }
+.star7  { width: 3px; height: 3px; top: 35px; animation: fall 3.0s ease-in-out infinite; animation-delay: 2.3s; }
+.star8  { width: 5px; height: 5px; top: 55px; animation: fall 4.1s ease-in-out infinite; animation-delay: 1.0s; }
+.star9  { width: 4px; height: 4px; top: 25px; animation: fall 3.6s ease-in-out infinite; animation-delay: 0.5s; }
+.star10 { width: 6px; height: 6px; top: 40px; animation: fall 4.3s ease-in-out infinite; animation-delay: 1.8s; }
+.star11 { width: 3px; height: 3px; top: 15px; animation: fall 2.9s ease-in-out infinite; animation-delay: 2.5s; }
+.star12 { width: 5px; height: 5px; top: 65px; animation: fall 4.6s ease-in-out infinite; animation-delay: 0.2s; }
+.star13 { width: 4px; height: 4px; top: 30px; animation: fall 3.7s ease-in-out infinite; animation-delay: 1.5s; }
+.star14 { width: 6px; height: 6px; top: 50px; animation: fall 4.0s ease-in-out infinite; animation-delay: 0.8s; }
+.star15 { width: 3px; height: 3px; top: 35px; animation: fall 3.3s ease-in-out infinite; animation-delay: 2.0s; }
+/* 3. La animación de "Flote" (Arriba y abajo) */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0); /* Posición normal */
+    }
+    50% {
+        transform: translateY(-20px); /* Sube 20px suavemente */
+    }
+}
+@keyframes fall {
+    0% {
+        opacity: 0; /* Invisible arriba */
+        transform: translate(-50%, 0) scale(0.5);
+    }
+    20% {
+        opacity: 1; /* Aparece brillante justo cuando el lightstick está arriba */
+        transform: translate(-50%, 5px) scale(1);
+    }
+    100% {
+        opacity: 0; /* Desaparece mientras cae */
+        transform: translate(-50%, 100px) scale(0.2); /* Cae 100px hacia abajo */
+    }
+}
+.star-leader, .star-follower, .star-extra-1, .star-extra-2 {
+    position: fixed;
+    top: -100px; /* Todas nacen arriba fuera de pantalla */
+    
+    /* Forma y Brillo */
+    width: 4px; height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1), 
+                0 0 0 8px rgba(255, 255, 255, 0.1), 
+                0 0 20px rgba(255, 255, 255, 1);
+    z-index: -5;
+    opacity: 0;
+    
+    /* Todas caen en la misma diagonal (-45 grados) */
+    transform: rotate(-45deg);
+}
+
+/* Cola de las estrellas (Común) */
+.star-leader::before, .star-follower::before, .star-extra-1::before, .star-extra-2::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 50%; 
+    width: 300px; 
+    height: 1px;
+    background: linear-gradient(90deg, #fff, transparent);
+}
+
+/* --- ANIMACIÓN DE MOVIMIENTO --- */
+@keyframes shoot-diagonal {
+    0% { transform: rotate(-45deg) translateX(0); opacity: 0; }
+    5% { opacity: 1; }
+    30% { transform: rotate(-45deg) translateX(-200vmax); opacity: 1; }
+    40% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* =========================================
+   POSICIONES Y TIEMPOS INDIVIDUALES
+========================================= */
+
+/* 1. LÍDER (Sale de la Derecha) */
+.star-leader {
+    right: -100px; /* Esquina derecha */
+    animation: shoot-diagonal 12s ease-in-out infinite;
+    animation-delay: 0s;
+}
+
+/* 2. ESCOLTA (Sale de la Derecha, junto a la líder) */
+.star-follower {
+    right: -50px; top: -150px; /* Un poco desplazada */
+    animation: shoot-diagonal 12s ease-in-out infinite;
+    animation-delay: 0.8s; /* Casi al mismo tiempo */
+}
+
+/* 3. REFUERZO 1 (Zona Izquierda - Letra "M") */
+.star-extra-1 {
+    right: auto;   /* Quitamos la derecha */
+    left: 40%;     /* Nace casi al centro-izquierda */
+    animation: shoot-diagonal 12s ease-in-out infinite;
+    animation-delay: 4s; /* Sale después del primer grupo */
+}
+
+/* 4. REFUERZO 2 (Zona Muy Izquierda - Borde) */
+.star-extra-2 {
+    right: auto;
+    left: 15%;     /* Nace bien a la izquierda */
+    animation: shoot-diagonal 12s ease-in-out infinite;
+    animation-delay: 7s; /* Sale al final */
+}
+.star-za {
+    position: fixed;
+    width: 4px; height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1), 
+                0 0 0 8px rgba(255, 255, 255, 0.1), 
+                0 0 20px rgba(255, 255, 255, 1);
+    z-index: -5;
+    opacity: 0;
+    transform: rotate(-45deg); /* Misma diagonal */
+}
+
+/* 2. Cola */
+.star-za::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 50%; 
+    width: 300px; 
+    height: 1px;
+    background: linear-gradient(90deg, #fff, transparent);
+}
+
+/* 3. POSICIÓN CLAVE (El truco para darle a la Z y A) */
+.star-za {
+    top: -100px;
+    right: auto;
+    
+    /* ¡AQUÍ ESTÁ LA MAGIA! */
+    /* 50% es el centro. 62% es un poco a la derecha (donde están la Z y A) */
+    left: 62%; 
+    
+    animation: shoot-diagonal 12s ease-in-out infinite;
+    
+    /* Sale en el segundo 2.5 (en un momento de silencio) */
+    animation-delay: 2.5s; 
+}
+.modo-concierto {
+    /* ¡ESTA LÍNEA ES LA CLAVE! Si falta, no se mueve */
+    animation: universal-dance 1.2s ease-in-out infinite;
+    
+    transform-origin: bottom center;
+    filter: drop-shadow(0 0 15px rgba(221, 160, 221, 0.8));
+}
+
+/* LOS PASOS DEL BAILE */
+@keyframes universal-dance {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-10deg) scale(1.1); } 
+    50% { transform: rotate(0deg) scale(0.95); }
+    75% { transform: rotate(10deg) scale(1.1); }  
+    100% { transform: rotate(0deg) scale(1); }
+}

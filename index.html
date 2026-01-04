@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="img/flowers.png" type="image/x-icon">
+
+    <title>Para Medaliza</title>
+</head>
+
+<body>
+
+    <!-- Fondo de estrellas -->
+    <div id="stars-layer1"></div>
+    <div id="stars-layer2"></div>
+    <div id="stars-layer3"></div>
+
+    <div class="star-leader"></div>
+    <div class="star-follower"></div>
+
+    <div class="star-extra-1"></div>
+    <div class="star-extra-2"></div>
+
+    <div class="star-za"></div>
+
+    <!-- Contenido principal -->
+    <div class="container">
+
+        <div class="greetings">
+            <span>M</span>
+            <span>e</span>
+            <span>d</span>
+            <span>a</span>
+            <span>l</span>
+            <span>i</span>
+            <span>z</span>
+            <span>a</span>
+        </div>
+
+        <div class="description">
+            <span>¡Feliz Cumpleaños!</span>
+        </div>
+
+        <div class="botones">
+            <a href="flower.html">VER SORPRESA</a>
+        </div>
+
+        <div class="lightstick-container">
+            <img src="img/Pop2.png" alt="Lightstick BTS" class="lightstick-img" id="mi-lightstick" 
+            onclick="sonar()" onmouseover="sonar()" ontouchstart="sonar()" style="cursor: pointer;"> 
+
+            <div class="star star1"></div>
+            <div class="star star2"></div>
+            <div class="star star3"></div>
+            <div class="star star4"></div>
+            <div class="star star5"></div>
+            <div class="star star6"></div>
+            <div class="star star7"></div>
+            <div class="star star8"></div>
+            <div class="star star9"></div>
+            <div class="star star10"></div>
+            <div class="star star11"></div>
+            <div class="star star12"></div>
+            <div class="star star13"></div>
+            <div class="star star14"></div>
+            <div class="star star15"></div>
+        </div>
+
+    </div>
+
+    <script src="main.js"></script>
+<audio id="lightstick-sound">
+    <source src="sound/bts2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    // Buscamos los elementos
+    var audio = document.getElementById("lightstick-sound");
+    var lightstickImg = document.getElementById("mi-lightstick");
+
+    // Función para sonar (se usa en el click)
+    function sonar() {
+        if (audio.paused) {
+             audio.play();
+        }
+    }
+
+    // --- EVENTOS DE BAILE ---
+    
+    // Si empieza a sonar -> Agregar movimiento
+    audio.addEventListener('play', function() {
+        if (lightstickImg) {
+            lightstickImg.classList.add('modo-concierto');
+        }
+    });
+
+    // Si se pausa -> Quitar movimiento
+    audio.addEventListener('pause', function() {
+        if (lightstickImg) {
+            lightstickImg.classList.remove('modo-concierto');
+        }
+    });
+
+    // Si termina la canción -> Quitar movimiento
+    audio.addEventListener('ended', function() {
+        if (lightstickImg) {
+            lightstickImg.classList.remove('modo-concierto');
+        }
+    });
+</script>
+</body>
+</html>
+
